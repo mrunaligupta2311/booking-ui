@@ -1,109 +1,260 @@
- import { useState } from "react";
+  import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 
 function Booking() {
-  const [step, setStep] = useState(1);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const [data, setData] = useState({
-    service: "",
+  // ✅ RECEIVE DATA FROM SERVICES PAGE
+  const selectedService = location.state?.service || "";
+  const selectedSubService = location.state?.subService || "";
+
+  // ✅ Skip step 1 if already selected
+  const [step, setStep] = useState(selectedService ? 2 : 1);
+
+  const [formData, setFormData] = useState({
+    service: selectedService,
+    subService: selectedSubService, // ✅ IMPORTANT
     date: "",
     time: "",
     name: "",
+    email: "",
     phone: "",
+    state: "",
+    city: "",
+    address: "",
   });
 
-  const slots = ["9 AM", "11 AM", "1 PM", "4 PM"];
+  const [bookingId, setBookingId] = useState("");
+
+  const locationData = {
+    Gujarat: ["Vadodara", "Ahmedabad", "Surat"],
+    Maharashtra: ["Mumbai", "Pune"],
+  };
+
+  const handleNext = () => {
+    if (step === 3) {
+      const id = "BK" + Math.floor(100000 + Math.random() * 900000);
+      setBookingId(id);
+    }
+    setStep((prev) => prev + 1);
+  };
+
+  const handleBack = () => setStep((prev) => prev - 1);
 
   return (
-    <div className="bg-gray-50 min-h-screen px-4 py-10">
+    <div className="bg-gray-100 min-h-screen py-10 px-4">
 
-      <div className="max-w-md mx-auto bg-white p-6 rounded-2xl shadow">
+      <div className="max-w-2xl mx-auto">
 
-        {/* STEPPER */}
-        <div className="flex justify-between mb-6 text-sm">
-          {["Service", "Time", "Details"].map((s, i) => (
-            <div key={i} className="text-center flex-1">
-              <div className={`w-8 h-8 mx-auto rounded-full flex items-center justify-center
-              ${step >= i + 1 ? "bg-indigo-500 text-white" : "bg-gray-200"}`}>
-                {i + 1}
-              </div>
-              <p>{s}</p>
-            </div>
-          ))}
+        {/* HEADER */}
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-bold">Book Service</h1>
+          <p className="text-gray-500 text-sm">
+            Complete your booking in few simple steps
+          </p>
         </div>
 
-        {/* STEP 1 */}
-        {step === 1 && (
-          <>
-            {["Cleaning", "Plumbing", "Electrician"].map(s => (
-              <button
-                key={s}
-                onClick={() => setData({ ...data, service: s })}
-                className="w-full p-3 border rounded-xl mb-2"
-              >
-                {s}
-              </button>
-            ))}
+        {/* ✅ SERVICE SUMMARY */}
+        {(formData.service || formData.subService) && (
+          <div className="bg-white p-4 rounded-xl shadow-sm border mb-6">
+            <p className="text-sm text-gray-500">Selected Service</p>
 
-            <Button onClick={() => setStep(2)}>Next</Button>
-          </>
+            <h2 className="font-semibold text-lg text-blue-600">
+              {formData.service}
+              {formData.subService && ` (${formData.subService})`}
+            </h2>
+          </div>
         )}
 
-        {/* STEP 2 */}
-        {step === 2 && (
-          <>
-            <input
-              type="date"
-              className="w-full border p-2 mb-3 rounded-xl"
-              onChange={(e) => setData({ ...data, date: e.target.value })}
-            />
+        {/* CARD */}
+        <div className="bg-white p-6 rounded-2xl shadow-sm border">
 
-            <div className="grid grid-cols-2 gap-2 mb-4">
-              {slots.map(s => (
+          {/* STEP 1 (only if user came directly) */}
+          {step === 1 && (
+            <div>
+              <h2 className="font-semibold mb-4">Select Service</h2>
+
+              {["Home Cleaning", "Plumbing", "Electrician"].map((s) => (
                 <button
                   key={s}
-                  onClick={() => setData({ ...data, time: s })}
-                  className="border p-2 rounded-xl"
+                  onClick={() =>
+                    setFormData({ ...formData, service: s })
+                  }
+                  className={`w-full p-3 mb-2 border rounded-lg text-left ${
+                    formData.service === s
+                      ? "border-blue-500 bg-blue-50"
+                      : ""
+                  }`}
                 >
                   {s}
                 </button>
               ))}
+
+              <Button
+                onClick={handleNext}
+                disabled={!formData.service}
+              >
+                Continue
+              </Button>
             </div>
+          )}
 
-            <Button onClick={() => setStep(3)}>Next</Button>
-          </>
-        )}
+          {/* STEP 2 */}
+          {step === 2 && (
+            <div>
+              <h2 className="font-semibold mb-4">
+                Select Date & Time
+              </h2>
 
-        {/* STEP 3 */}
-        {step === 3 && (
-          <>
-            <input
-              placeholder="Name"
-              className="w-full border p-2 mb-3 rounded-xl"
-              onChange={(e) => setData({ ...data, name: e.target.value })}
-            />
+              <input
+                type="date"
+                className="w-full border p-2 rounded-lg mb-3"
+                onChange={(e) =>
+                  setFormData({ ...formData, date: e.target.value })
+                }
+              />
 
-            <input
-              placeholder="Phone"
-              className="w-full border p-2 mb-4 rounded-xl"
-              onChange={(e) => setData({ ...data, phone: e.target.value })}
-            />
+              <input
+                type="time"
+                className="w-full border p-2 rounded-lg mb-4"
+                onChange={(e) =>
+                  setFormData({ ...formData, time: e.target.value })
+                }
+              />
 
-            <Button onClick={() => setStep(4)}>
-              Confirm
-            </Button>
-          </>
-        )}
+              <div className="flex gap-2">
+                {selectedService && (
+                  <Button variant="secondary" onClick={() => navigate(-1)}>
+                    Back
+                  </Button>
+                )}
 
-        {/* SUCCESS */}
-        {step === 4 && (
-          <div className="text-center py-6">
-            <h2 className="text-green-600 text-xl font-bold mb-2">
-              Booking Confirmed 🎉
-            </h2>
-            <p className="text-gray-500">We’ll contact you soon</p>
-          </div>
-        )}
+                <Button
+                  onClick={handleNext}
+                  disabled={!formData.date || !formData.time}
+                >
+                  Continue
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3 */}
+          {step === 3 && (
+            <div>
+              <h2 className="font-semibold mb-4">Your Details</h2>
+
+              <input
+                type="text"
+                placeholder="Full Name"
+                className="w-full border p-2 rounded-lg mb-3"
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+              />
+
+              <input
+                type="email"
+                placeholder="Email"
+                className="w-full border p-2 rounded-lg mb-3"
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+              />
+
+              <input
+                type="tel"
+                placeholder="Phone"
+                className="w-full border p-2 rounded-lg mb-3"
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
+              />
+
+              <select
+                className="w-full border p-2 rounded-lg mb-3"
+                onChange={(e) =>
+                  setFormData({ ...formData, state: e.target.value })
+                }
+              >
+                <option value="">Select State</option>
+                {Object.keys(locationData).map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+
+              <select
+                className="w-full border p-2 rounded-lg mb-3"
+                disabled={!formData.state}
+                onChange={(e) =>
+                  setFormData({ ...formData, city: e.target.value })
+                }
+              >
+                <option value="">Select City</option>
+                {formData.state &&
+                  locationData[formData.state].map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+              </select>
+
+              <textarea
+                placeholder="Address"
+                className="w-full border p-2 rounded-lg mb-4"
+                onChange={(e) =>
+                  setFormData({ ...formData, address: e.target.value })
+                }
+              />
+
+              <div className="flex gap-2">
+                <Button variant="secondary" onClick={handleBack}>
+                  Back
+                </Button>
+
+                <Button
+                  onClick={handleNext}
+                  disabled={
+                    !formData.name ||
+                    !formData.phone ||
+                    !formData.state ||
+                    !formData.city
+                  }
+                >
+                  Confirm Booking
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* SUCCESS */}
+          {step === 4 && (
+            <div className="text-center">
+              <h2 className="text-green-600 text-xl font-bold mb-2">
+                Booking Confirmed 🎉
+              </h2>
+
+              <div className="bg-gray-50 p-4 rounded-lg mb-4 text-left">
+                <p><strong>ID:</strong> {bookingId}</p>
+
+                <p>
+                  {formData.service}
+                  {formData.subService &&
+                    ` (${formData.subService})`}
+                </p>
+
+                <p>
+                  {formData.date} • {formData.time}
+                </p>
+              </div>
+
+              <Button onClick={() => navigate("/")}>
+                Go Home
+              </Button>
+            </div>
+          )}
+
+        </div>
 
       </div>
     </div>

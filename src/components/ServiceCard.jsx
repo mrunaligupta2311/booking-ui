@@ -1,11 +1,13 @@
- import Button from "./Button";
+  import Button from "./Button";
 
 function ServiceCard({ name, desc, price, onBook }) {
   return (
-    <div className="group bg-white border rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+    <div className="bg-white border rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
 
+      {/* Top Content */}
       <div>
-        <h3 className="text-lg font-semibold mb-1 text-gray-800 group-hover:text-indigo-600 transition">
+
+        <h3 className="text-lg font-semibold mb-1 text-gray-800">
           {name}
         </h3>
 
@@ -14,12 +16,14 @@ function ServiceCard({ name, desc, price, onBook }) {
         </p>
 
         {price && (
-          <p className="text-xl font-bold text-indigo-600 mb-4">
+          <p className="text-xl font-bold text-blue-600 mb-4">
             {price}
           </p>
         )}
+
       </div>
 
+      {/* CTA */}
       <Button onClick={onBook} fullWidth size="sm">
         Book Now
       </Button>
