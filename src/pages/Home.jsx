@@ -75,22 +75,45 @@ function Home() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
 
-      {/* HERO */}
-      <section className="relative rounded-2xl overflow-hidden mb-12 bg-gray-900 text-white">
-        <div className="text-center py-20 px-6">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Book Services Easily
-          </h1>
 
-          <p className="mb-6 max-w-md mx-auto text-gray-300">
-            Fast, simple and reliable service booking platform.
-          </p>
 
-          <Button onClick={() => navigate("/services")}>
-            Book Now
-          </Button>
-        </div>
-      </section>
+{/* HERO */}
+<section className="relative overflow-hidden rounded-3xl mb-16">
+
+  {/* Background Gradient */}
+  <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-blue-500 opacity-90"></div>
+
+  {/* Content */}
+  <div className="relative text-center py-24 px-6 text-white">
+
+    <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+      Book Trusted Services <br />
+      In Minutes ⚡
+    </h1>
+
+    <p className="mb-8 max-w-lg mx-auto text-indigo-100">
+      Fast, reliable and professional home services at your doorstep.
+      No hassle, no waiting.
+    </p>
+
+    <div className="flex justify-center gap-4 flex-wrap">
+      <Button size="lg" onClick={() => navigate("/services")}>
+        Book Now
+      </Button>
+
+      <Button
+        size="lg"
+        variant="secondary"
+        onClick={() => navigate("/services")}
+      >
+        Explore Services
+      </Button>
+    </div>
+
+  </div>
+
+</section>
+
 
       {/* SERVICES */}
       <section className="mb-14">
@@ -122,68 +145,85 @@ function Home() {
         </div>
       </section>
 
-      {/* WHY US */}
-      <section className="mb-14 bg-gray-50 p-8 rounded-2xl text-center">
-        <h2 className="text-2xl font-bold mb-6">
-          Why Choose Us
-        </h2>
+{/* WHY US */}
+<section className="mb-16">
+  <h2 className="text-2xl font-bold mb-10 text-center">
+    Why Choose Us
+  </h2>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <div>
-            <h3 className="font-semibold text-lg">Fast Service</h3>
-            <p className="text-gray-600 text-sm">
-              Get your work done quickly without delays.
-            </p>
-          </div>
+  <div className="grid gap-6 md:grid-cols-3">
 
-          <div>
-            <h3 className="font-semibold text-lg">Trusted Experts</h3>
-            <p className="text-gray-600 text-sm">
-              Verified professionals with real experience.
-            </p>
-          </div>
+    {[
+      {
+        title: "Fast Service",
+        desc: "Get your work done quickly without delays.",
+      },
+      {
+        title: "Trusted Experts",
+        desc: "Verified professionals with real experience.",
+      },
+      {
+        title: "Best Pricing",
+        desc: "Affordable rates with quality service.",
+      },
+    ].map((item, i) => (
+      <div
+        key={i}
+        className="bg-white p-6 rounded-2xl shadow-sm border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-center"
+      >
+        <h3 className="font-semibold text-lg mb-2">
+          {item.title}
+        </h3>
+        <p className="text-gray-600 text-sm">
+          {item.desc}
+        </p>
+      </div>
+    ))}
 
-          <div>
-            <h3 className="font-semibold text-lg">Best Pricing</h3>
-            <p className="text-gray-600 text-sm">
-              Affordable rates with quality service.
-            </p>
-          </div>
-        </div>
-      </section>
+  </div>
+</section>
 
-      {/* TESTIMONIALS */}
-      <section className="mb-14">
-        <h2 className="text-2xl font-bold mb-8 text-center">
-          What Our Customers Say
-        </h2>
+{/* TESTIMONIALS */}
+<section className="mb-16">
+  <h2 className="text-2xl font-bold mb-10 text-center">
+    What Our Customers Say
+  </h2>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              name: "Rahul Sharma",
-              city: "Vadodara",
-              text: "Very smooth booking experience. Service was on time and professional.",
-            },
-            {
-              name: "Priya Patel",
-              city: "Ahmedabad",
-              text: "Booked within seconds. The technician was very skilled and polite.",
-            },
-            {
-              name: "Amit Verma",
-              city: "Surat",
-              text: "Affordable pricing and great service quality. Highly recommended.",
-            },
-          ].map((item, i) => (
-            <div key={i} className="bg-white p-6 rounded-xl shadow-sm border">
-              <h4 className="font-semibold mb-1">{item.name}</h4>
-              <p className="text-xs text-gray-500 mb-2">{item.city}</p>
-              <p className="text-gray-600 text-sm">“{item.text}”</p>
-            </div>
-          ))}
-        </div>
-      </section>
+  <div className="grid gap-6 md:grid-cols-3">
+
+    {[
+      {
+        name: "Rahul Sharma",
+        text: "Very smooth booking experience. Service was on time and professional.",
+      },
+      {
+        name: "Priya Patel",
+        text: "Booked within seconds. The technician was very skilled and polite.",
+      },
+      {
+        name: "Amit Verma",
+        text: "Affordable pricing and great service quality. Highly recommended.",
+      },
+    ].map((item, i) => (
+      <div
+        key={i}
+        className="bg-white p-6 rounded-2xl shadow-sm border hover:shadow-lg transition-all duration-300"
+      >
+        <p className="text-gray-600 text-sm mb-4">
+          “{item.text}”
+        </p>
+        <h4 className="font-semibold text-gray-800">
+          {item.name}
+        </h4>
+      </div>
+    ))}
+
+  </div>
+</section>
+
+
+
+
 
       {/* 🎥 VIDEO SECTION */}
       <section className="mb-14">
